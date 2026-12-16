@@ -1,0 +1,138 @@
+/* Troque a cor do app mudando só as variáveis abaixo */
+:root {
+  --acento: #047857;        /* verde principal */
+  --acento-escuro: #065f46; /* hover */
+  --acento-claro: #d1fae5;  /* fundos suaves */
+  --fundo: #f4f7f5;
+  --cartao: #ffffff;
+  --borda: #dde5e0;
+  --texto: #10231b;
+  --suave: #5b6f66;
+  --perigo: #b42318;
+  --largura: 36rem;
+  --altura-topo: 3.5rem;
+  --altura-menu: 2.75rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: calc(var(--altura-topo) + var(--altura-menu) + 1.25rem) 1rem 2rem;
+}
+
+h2 { font-size: 1.05rem; margin: 1.5rem 0 .6rem; }
+
+/* Barra superior: título e Sair */
+.topo {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 3;
+  height: var(--altura-topo);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 max(1rem, calc((100% - var(--largura)) / 2 + 1rem));
+  background: var(--acento);
+  color: #fff;
+}
+.topo h1 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.topo form { margin: 0; }
+.topo button.link { color: #fff; opacity: .9; text-decoration: none; font-weight: 500; }
+.topo button.link:hover { opacity: 1; text-decoration: underline; }
+
+/* Navegação logo abaixo, como abas */
+.menu {
+  position: fixed; top: var(--altura-topo); left: 0; right: 0; z-index: 2;
+  height: var(--altura-menu);
+  display: flex; gap: .25rem;
+  padding: 0 max(.5rem, calc((100% - var(--largura)) / 2 + .5rem));
+  background: var(--cartao);
+  border-bottom: 1px solid var(--borda);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.menu a {
+  display: flex; align-items: center;
+  padding: 0 .85rem;
+  color: var(--suave);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.menu a:hover { color: var(--texto); }
+.menu a.ativo { color: var(--acento); border-bottom-color: var(--acento); font-weight: 650; }
+
+/* Cartões */
+ul { list-style: none; margin: 0; padding: 0; }
+li, main > form, main > p {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0 0 .75rem;
+  box-shadow: 0 1px 2px rgba(16, 35, 27, .05);
+}
+li {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+}
+li form, .nova { margin: 0; }
+.nova { display: flex; gap: .5rem; align-items: center; background: none; border: 0; box-shadow: none; padding: 0; }
+main > form.nova { margin-bottom: .75rem; }
+.campos { display: grid; gap: .8rem; }
+.texto { flex: 1; min-width: 0; }
+small { color: var(--suave); }
+
+/* Formulários */
+label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 600; }
+input, select {
+  width: 100%; min-width: 0;
+  padding: .65rem .75rem;
+  font: inherit; color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+input:focus, select:focus { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--acento); }
+
+button {
+  padding: .65rem 1.1rem;
+  font: inherit; font-weight: 600;
+  color: #fff; background: var(--acento);
+  border: 0; border-radius: 8px;
+  cursor: pointer; white-space: nowrap;
+  transition: background .15s;
+}
+button:hover { background: var(--acento-escuro); }
+button.link { padding: .25rem 0; color: var(--acento); background: none; text-decoration: underline; font-weight: 500; }
+button.link:hover { background: none; color: var(--acento-escuro); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Inicial do lançamento */
+.avatar {
+  flex: none; width: 2.5rem; height: 2.5rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--acento-claro); color: var(--acento-escuro);
+  font-weight: 700;
+}
+
+/* Barras de progresso */
+progress {
+  appearance: none; -webkit-appearance: none;
+  display: block; width: 100%; height: 8px;
+  border: 0; border-radius: 4px; overflow: hidden;
+  background: var(--acento-claro);
+  accent-color: var(--acento);
+}
+progress::-webkit-progress-bar { background: var(--acento-claro); }
+progress::-webkit-progress-value { background: var(--acento); border-radius: 4px; }
+progress::-moz-progress-bar { background: var(--acento); border-radius: 4px; }
+
+.erro { color: var(--perigo); }

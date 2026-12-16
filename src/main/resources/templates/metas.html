@@ -1,0 +1,48 @@
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metas</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+    <div th:replace="~{nav :: topo('Metas')}"></div>
+
+    <p>Sobra média por mês na projeção:
+        <strong th:text="|R$ ${#numbers.formatDecimal(sobra, 1, 'POINT', 2, 'COMMA')}|"></strong><br>
+        Suas metas pedem:
+        <strong th:text="|R$ ${#numbers.formatDecimal(necessario, 1, 'POINT', 2, 'COMMA')}|"></strong><br>
+        <span th:if="${cabe}">Cabe no orçamento.</span>
+        <span class="erro" th:unless="${cabe}">Não cabe: aumente os prazos, reduza gastos ou revise as metas.</span>
+    </p>
+    <p>Referência para a reserva de emergência (6 meses de gastos):
+        <strong th:text="|R$ ${#numbers.formatDecimal(reserva, 1, 'POINT', 2, 'COMMA')}|"></strong></p>
+
+    <form th:action="@{/metas}" method="post" class="campos">
+        <label>Nome <input name="nome" maxlength="80" required="" placeholder="Reserva de emergência"></label>
+        <label>Valor da meta <input name="valorAlvo" type="number" step="0.01" min="0.01" required=""></label>
+        <label>Já guardado <input name="valorGuardado" type="number" step="0.01" min="0" value="0"></label>
+        <label>Prazo <input name="prazo" type="date" required=""></label>
+        <button>Criar meta</button>
+    </form>
+    <p class="erro" role="alert" th:if="${erro}" th:text="${erro}"></p>
+
+    <ul>
+        <li th:each="m : ${metas}" style="display:block">
+            <strong th:text="${m.nome}"></strong>
+            <div th:text="|R$ ${#numbers.formatDecimal(m.valorGuardado, 1, 'POINT', 2, 'COMMA')} de R$ ${#numbers.formatDecimal(m.valorAlvo, 1, 'POINT', 2, 'COMMA')} (${m.percentual()}%)|"></div>
+            <progress max="100" th:value="${m.percentual()}"></progress>
+            <small th:if="${!m.concluida()}" th:text="|Guarde R$ ${#numbers.formatDecimal(m.porMes(hoje), 1, 'POINT', 2, 'COMMA')} por mês até ${#temporals.format(m.prazo, 'dd/MM/yyyy')}|"></small>
+            <small th:if="${m.concluida()}">Meta concluída</small>
+            <form th:action="@{/metas/{id}/guardar(id=${m.id})}" method="post" class="nova">
+                <input name="valor" type="number" step="0.01" min="0.01" required="" aria-label="Valor a guardar" placeholder="Guardar valor">
+                <button>Guardar</button>
+            </form>
+            <form th:action="@{/metas/{id}/excluir(id=${m.id})}" method="post"><button class="link">Excluir</button></form>
+        </li>
+    </ul>
+    <div th:replace="~{nav :: menu('metas')}"></div>
+</main>
+
+
+</body></html>

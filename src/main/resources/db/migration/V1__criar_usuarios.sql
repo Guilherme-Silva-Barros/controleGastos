@@ -1,0 +1,6 @@
+CREATE TABLE usuario (
+      id BIGINT AUTO_INCREMENT PRIMARY KEY,
+      nome VARCHAR(80) NOT NULL,
+      email VARCHAR(120) NOT NULL UNIQUE,
+      senha VARCHAR(100) NOT NULL
+);

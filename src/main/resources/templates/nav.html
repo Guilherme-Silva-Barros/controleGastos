@@ -1,0 +1,16 @@
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><head></head><body>
+<header class="topo" th:fragment="topo(titulo)">
+    <h1 th:text="${titulo}"></h1>
+    <form th:action="@{/logout}" method="post"><button class="link">Sair</button></form>
+</header>
+
+<nav class="menu" th:fragment="menu(atual)">
+    <a th:href="@{/painel}" th:classappend="${atual == 'painel'} ? 'ativo'">Painel</a>
+    <a th:href="@{/lancamentos}" th:classappend="${atual == 'lancamentos'} ? 'ativo'">Lançar</a>
+    <a th:href="@{/projecao}" th:classappend="${atual == 'projecao'} ? 'ativo'">6 meses</a>
+    <a th:href="@{/metas}" th:classappend="${atual == 'metas'} ? 'ativo'">Metas</a>
+    <a th:href="@{/categoria}" th:classappend="${atual == 'categoria'} ? 'ativo'">Categorias</a>
+</nav>
+
+
+</body></html>

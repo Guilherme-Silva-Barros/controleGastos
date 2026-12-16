@@ -1,0 +1,28 @@
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categorias</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+    <div th:replace="~{nav :: topo('Categoria')}"></div>
+    <form th:action="@{/categoria}" method="post" class="nova">
+        <input name="nome" maxlength="60" required="" aria-label="Nome da categoria" placeholder="Nova categoria">
+        <button>Adicionar</button>
+    </form>
+    <p class="erro" role="alert" th:if="${erro}" th:text="${erro}"></p>
+    <p th:if="${#lists.isEmpty(categoria)}">Adicione a primeira categoria acima.</p>
+    <ul>
+        <li th:each="c : ${categoria}">
+            <span th:text="${c.nome}"></span>
+            <form th:action="@{/categoria/{id}/excluir(id=${c.id})}" method="post">
+                <button class="link">Excluir</button>
+            </form>
+        </li>
+    </ul>
+    <div th:replace="~{nav :: menu('categoria')}"></div>
+</main>
+
+
+</body></html>

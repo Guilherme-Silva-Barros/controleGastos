@@ -1,0 +1,40 @@
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar</title>
+    <link rel="stylesheet" href="/app.css">
+    <style>
+        .login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+        .login-caixa { width: 100%; max-width: 22rem; }
+        .login-marca { text-align: center; margin-bottom: 1.25rem; }
+        .login-marca .avatar { width: 3.5rem; height: 3.5rem; margin: 0 auto .6rem; background: var(--acento); color: #fff; font-size: 1.5rem; }
+        .login-marca h1 { margin: 0; font-size: 1.4rem; }
+        .login-marca p { margin: .25rem 0 0; color: var(--suave); }
+        .login-caixa form { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px;
+          padding: 1.25rem; display: grid; gap: .9rem; box-shadow: 0 1px 2px rgba(16, 35, 27, .05); }
+        .aviso { margin: 0; padding: .6rem .75rem; border-radius: 8px; background: var(--acento-claro); color: var(--acento-escuro); }
+        .aviso.erro { background: #fee4e2; color: var(--perigo); }
+    </style>
+</head>
+<body>
+<div class="login">
+    <div class="login-caixa">
+        <div class="login-marca">
+            <div class="avatar" aria-hidden="true">$</div>
+            <h1>Controle de gastos</h1>
+            <p>Entre para ver as finanças do casal</p>
+        </div>
+        <form th:action="@{/login}" method="post">
+            <p class="aviso erro" role="alert" th:if="${param.error}">E-mail ou senha incorretos.</p>
+            <p class="aviso" th:if="${param.logout}">Você saiu da conta.</p>
+            <label>E-mail
+                <input name="username" type="email" autocomplete="username" required="" autofocus=""></label>
+            <label>Senha
+                <input name="password" type="password" autocomplete="current-password" required=""></label>
+            <button>Entrar</button>
+        </form>
+    </div>
+</div>
+
+
+</body></html>
